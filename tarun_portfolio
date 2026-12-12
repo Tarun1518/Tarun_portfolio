@@ -1,0 +1,635 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+<style>
+    
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #0b0b0d;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+
+/* BACKGROUND GRID */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+
+    background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+
+    background-size: 50px 50px;
+    pointer-events: none;
+    z-index: -1;
+}
+
+
+/* NAVBAR */
+.navbar {
+    max-width: 1180px;
+    margin: auto;
+    padding: 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.logo-icon {
+    width: 34px;
+    height: 34px;
+
+    display: grid;
+    place-items: center;
+
+    background: #b8ff39;
+    color: black;
+    border-radius: 9px;
+
+    font-size: 23px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #999;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links .active {
+    color: white;
+    border-bottom: 2px solid #b8ff39;
+    padding-bottom: 8px;
+}
+
+.project-btn {
+    background: #b8ff39;
+    color: black;
+
+    padding: 14px 23px;
+    border-radius: 30px;
+
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+
+/* HERO SECTION */
+.hero {
+    max-width: 1180px;
+    min-height: 690px;
+
+    margin: auto;
+    padding: 65px 20px;
+
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+
+    align-items: center;
+    gap: 60px;
+}
+
+
+/* LEFT CONTENT */
+.section-label {
+    color: #b8ff39;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+
+    margin-bottom: 28px;
+}
+
+.section-label span {
+    display: inline-block;
+
+    width: 30px;
+    height: 2px;
+
+    background: #b8ff39;
+    margin-right: 10px;
+    vertical-align: middle;
+}
+
+
+/* MAIN HEADING */
+h1 {
+    font-size: clamp(38px, 4.1vw, 64px);
+    line-height: 1.13;
+
+    letter-spacing: -2px;
+    margin-bottom: 32px;
+}
+
+.highlight {
+    display: inline-block;
+
+    background: #b8ff39;
+    color: black;
+
+    padding: 0 17px 5px;
+    border-radius: 60px;
+
+    white-space: nowrap;
+}
+
+
+/* DESCRIPTION */
+.description {
+    color: #aaa;
+
+    font-size: 16px;
+    line-height: 1.7;
+
+    max-width: 570px;
+    margin-bottom: 30px;
+}
+
+
+/* SKILLS */
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+
+    margin-bottom: 35px;
+}
+
+.skills span {
+    padding: 9px 15px;
+
+    border: 1px solid #38383b;
+    border-radius: 30px;
+
+    font-size: 13px;
+    color: #ddd;
+
+    background: rgba(255,255,255,0.04);
+}
+
+
+/* BUTTONS */
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.btn {
+    display: inline-block;
+
+    padding: 16px 22px;
+
+    border: 1px solid #444;
+    border-radius: 35px;
+
+    color: white;
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+.btn.primary {
+    background: #b8ff39;
+    color: black;
+    border-color: #b8ff39;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    border-color: #b8ff39;
+}
+
+
+/* RIGHT CONTENT */
+.right-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    position: relative;
+}
+
+
+/* PROFILE CIRCLE */
+.profile-circle {
+    width: 310px;
+    height: 310px;
+
+    padding: 9px;
+    border-radius: 50%;
+
+    background: linear-gradient(
+        140deg,
+        #b8ff39,
+        #92c62c,
+        #9747ff
+    );
+
+    box-shadow: 0 0 70px rgba(184,255,57,0.12);
+}
+
+.profile-circle img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    border-radius: 50%;
+
+    border: 6px solid #101012;
+}
+
+
+/* FLOATING CARDS */
+.floating-card {
+    position: absolute;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    background: white;
+    color: #111;
+
+    padding: 13px 16px;
+    border-radius: 17px;
+
+    font-size: 12px;
+
+    box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+}
+
+.floating-card small {
+    display: block;
+    color: #777;
+    margin-top: 4px;
+}
+
+.card-icon {
+    width: 34px;
+    height: 34px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+    background: #b8ff39;
+}
+
+.card-icon.dark {
+    background: #111;
+    color: #b8ff39;
+}
+
+.top-card {
+    top: 10px;
+    left: -5px;
+}
+
+.bottom-card {
+    bottom: 35px;
+    right: -15px;
+}
+
+
+/* LIVE TAG */
+.live-tag {
+    position: absolute;
+
+    bottom: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    background: #b8ff39;
+    color: black;
+
+    padding: 11px 19px;
+    border-radius: 25px;
+
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+
+/* OTHER SECTIONS */
+.extra-section {
+    max-width: 1180px;
+    margin: 50px auto;
+    padding: 80px 20px;
+
+    border-top: 1px solid #292929;
+}
+
+.extra-section h2 {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.extra-section p {
+    color: #aaa;
+    line-height: 1.7;
+}
+
+
+/* TABLET RESPONSIVE */
+@media (max-width: 850px) {
+
+    .navbar {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .nav-links {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .project-btn {
+        display: none;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 65px;
+        padding-top: 50px;
+    }
+
+    .description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .skills,
+    .buttons {
+        justify-content: center;
+    }
+
+    .right-content {
+        margin: 20px auto 40px;
+        width: 100%;
+        max-width: 400px;
+    }
+
+    .profile-circle {
+        width: 260px;
+        height: 260px;
+    }
+
+    .top-card {
+        left: -5px;
+    }
+
+    .bottom-card {
+        right: -5px;
+    }
+}
+
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 500px) {
+
+    .navbar {
+        justify-content: center;
+    }
+
+    .nav-links {
+        width: 100%;
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    h1 {
+        font-size: 39px;
+    }
+
+    .description {
+        font-size: 14px;
+    }
+
+    .profile-circle {
+        width: 220px;
+        height: 220px;
+    }
+
+    .floating-card {
+        padding: 9px;
+        font-size: 10px;
+    }
+
+    .card-icon {
+        width: 28px;
+        height: 28px;
+    }
+
+    .buttons {
+        gap: 10px;
+    }
+
+    .btn {
+        padding: 13px 15px;
+        font-size: 12px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+
+        <div class="logo">
+            <span class="logo-icon">S</span>
+            <span>myportfolio</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#work">Work</a>
+            <a href="#services">Services</a>
+            <a href="#about" class="active">About</a>
+            <a href="#contact">Contact</a>
+        </div>
+
+        <a href="#contact" class="project-btn">
+            Start a project ↗
+        </a>
+
+    </nav>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+
+        <!-- LEFT CONTENT -->
+        <div class="left-content">
+
+            <div class="section-label">
+                <span></span> ABOUT ME
+            </div>
+
+            <h1>
+                Hi, I'm Your Name.<br>
+                Founder of <span class="highlight">MyBrand</span>.
+            </h1>
+
+            <p class="description">
+                I'm a passionate full-stack developer who loves
+                creating modern websites and applications.
+                I enjoy learning new technologies, solving problems
+                and transforming creative ideas into real-world projects.
+                I am currently a student at XYZ University, pursuing a degree in Computer Science.
+                I have completed over 5 projects, ranging from web development to app development.
+                I KNOW HTML, CSS, JavaScript, React JS, and other modern web technologies.
+            </p>
+
+
+            <!-- SKILLS -->
+            <div class="skills">
+
+                <span>Web Developer</span>
+                <span>5+ Projects</span>
+                <span>Full-Stack Developer</span>
+                <span>HTML & CSS</span>
+                <span>JavaScript</span>
+                <span>React JS</span>
+                <span>Student</span>
+
+            </div>
+
+
+            <!-- BUTTONS -->
+            <div class="buttons">
+
+                <a href="resume.pdf" class="btn primary" download>
+                    ↓ About me (PDF)
+                </a>
+
+                <a href="#work" class="btn">
+                    ↓ My Projects
+                </a>
+
+                <a href="#contact" class="btn">
+                    Contact Me ↗
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT PROFILE IMAGE -->
+        <div class="right-content">
+
+            <div class="profile-circle">
+                <img src="profile.jpg" alt="My Profile">
+            </div>
+
+
+            <!-- TOP FLOATING CARD -->
+            <div class="floating-card top-card">
+
+                <div class="card-icon">✦</div>
+
+                <div>
+                    <strong>Creative Developer</strong>
+                    <small>Since 2025</small>
+                </div>
+
+            </div>
+
+
+            <!-- BOTTOM FLOATING CARD -->
+            <div class="floating-card bottom-card">
+
+                <div class="card-icon dark">✧</div>
+
+                <div>
+                    <strong>Web Development</strong>
+                    <small>Frontend · Backend</small>
+                </div>
+
+            </div>
+
+
+            <!-- LIVE TAG -->
+            <div class="live-tag">
+                Available for projects
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- WORK SECTION -->
+    <section class="extra-section" id="work">
+        <h2>My Work</h2>
+        <p>My projects will be displayed here.</p>
+    </section>
+
+
+    <!-- SERVICES SECTION -->
+    <section class="extra-section" id="services">
+        <h2>My Services</h2>
+        <p>Web Development · UI Design · App Development</p>
+    </section>
+
+
+    <!-- CONTACT SECTION -->
+    <section class="extra-section" id="contact">
+        <h2>Contact Me</h2>
+        <p>Let's build something amazing together!</p>
+    </section>
+
+</body>
+</html>
